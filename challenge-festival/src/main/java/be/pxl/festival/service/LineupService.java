@@ -50,4 +50,35 @@ public class LineupService {
     public List<Act> findAll() {
         return new ArrayList<>(acts.values());
     }
+
+    public List<Act> findAll(FestivalDay day) {
+        if (day == null) {
+            return findAll();
+        }
+        return acts.values().stream()
+                .filter(act -> act.getDay() == day)
+                .toList();
+    }
+
+    public Act findById(Long id) {
+        return acts.get(id);
+    }
+
+    public Act create(Act act) {
+        add(act);
+        return act;
+    }
+
+    public Act update(Long id, Act act) {
+        if (!acts.containsKey(id)) {
+            return null;
+        }
+        act.setId(id);
+        acts.put(id, act);
+        return act;
+    }
+
+    public void delete(Long id) {
+        acts.remove(id);
+    }
 }
